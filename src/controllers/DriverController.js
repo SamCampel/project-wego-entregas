@@ -1,10 +1,9 @@
-const DriverService =require('./../services/DriverService');
+const DriverService = require('./../services/DriverService');
 
 const DriverController = {
-    async create (req, res) {
+    async create(req, res) {
         try {
             const driverData = req.body;
-
             const newDriver = await DriverService.registerDriver(driverData);
 
             return res.status(201).json({
