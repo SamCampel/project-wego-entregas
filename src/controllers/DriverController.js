@@ -7,7 +7,7 @@ const DriverController = {
             const newDriver = await DriverService.registerDriver(driverData);
 
             return res.status(201).json({
-                sucess: true,
+                success: true,
                 message: 'Cadastro de motorista WeGo realizado com sucesso',
                 data: newDriver
             });
@@ -15,7 +15,7 @@ const DriverController = {
             console.error('Erro no controller:', error);
 
             return res.status(400).json({
-                sucess: false,
+                success: false,
                 message: error.message || 'Erro ao cadastrar motorista'
             });
         }

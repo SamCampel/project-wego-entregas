@@ -28,7 +28,7 @@ const driverSchema = Joi.object({
 
     regions_served: Joi.array().items(Joi.string()).min(1).required(),
 
-    passowrd: Joi.string().min(6).required()
+    password: Joi.string().min(6).required()
 });
 
 module.exports =driverSchema
