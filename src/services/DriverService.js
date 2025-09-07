@@ -19,7 +19,7 @@ const DriverService = {
 
             const result = await DriverRepository.createDriver(driverData);
 
-            return { 
+            return {
                 id: result.insertId,
                 name_driver: driverData.name_driver,
                 email: driverData.email,
@@ -30,6 +30,29 @@ const DriverService = {
         } catch (error) {
             throw error;
         }
+    },
+
+    async getAllDrivers() {
+        try {
+            const drivers = await DriverRepository.getAll();
+            return drivers;
+        } catch (error) {
+            throw error;
+        }
+    },
+
+    async getDriverById(id) {
+        try {
+            const driver = await DriverRepository.getById(id);
+            if(!driver) {
+                throw new Error('Motorista não encontrado');
+            }
+
+            return driver;
+        } catch (error) {
+            throw error;
+        }
+
     }
 };
 

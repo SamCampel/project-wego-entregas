@@ -1,11 +1,14 @@
 const express = require('express');
 const pool = require('./config/database');
 const driverRoutes = require('./routes/drivers');
+const authRoutes = require ('./routes/auth');
 
 const app = express();
 app.use(express.json());
 
 app.use('/api/drivers', driverRoutes);
+
+app.use('/api', authRoutes);
 
 async function testConnection() {
     try {

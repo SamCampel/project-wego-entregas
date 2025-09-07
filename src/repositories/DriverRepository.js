@@ -39,6 +39,38 @@ const DriverRepository = {
             throw error;
         }
     },
+
+    async findByEmail(email) {
+        const sql = 'SELECT * FROM drivers WHERE email = ?';
+        try {
+            const [rows] = await pool.execute(sql, [email]);
+            return rows[0] || null;
+        } catch (error) {
+            throw error;
+        }
+    },
+
+    async getAll() {
+        const sql = 'SELECT id, name_driver, email, vehicle_plate, regions_served FROM drivers';
+        try {
+            const [rows] = await pool.execute(sql);
+            return rows;
+        } catch (error) {
+            throw error;
+        }
+    },
+
+    async getById(id) {
+
+        const sql = 'SELECT id, name_driver, email, vehicle_plate, regions_served FROM drivers WHERE id = ?';
+
+        try {
+            const [rows] = await pool.execute(sql, [id]);
+            return rows[0] || null;
+        } catch (error) {
+            throw error;
+        }
+    }
 };
 
 module.exports = DriverRepository;
