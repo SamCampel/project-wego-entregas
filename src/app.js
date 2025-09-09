@@ -1,14 +1,15 @@
 const express = require('express');
 const pool = require('./config/database');
 const driverRoutes = require('./routes/drivers');
-const authRoutes = require ('./routes/auth');
+const authRoutes = require('./routes/auth');
+const MapService = require('./services/MapService');
+const routeRoutes = require('./routes/routes');
 
 const app = express();
 app.use(express.json());
-
 app.use('/api/drivers', driverRoutes);
-
 app.use('/api', authRoutes);
+app.use('/api/routes', routeRoutes);
 
 async function testConnection() {
     try {
@@ -19,7 +20,18 @@ async function testConnection() {
     }
 }
 
+async function testGeocoding() {
+    try{
+        const location = await MapService.geocodeAddress('Alameda Santos, São Paulo');
+        console.log('Coordenadas: ', location);
+
+    } catch (error) {
+        console.error('Erro ao testar geocoding: ', error.message);
+    }
+}
+
 testConnection();
+testGeocoding();
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
