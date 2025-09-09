@@ -1,5 +1,5 @@
 const { message } = require('../models/DriverValidation');
-const DriverService = require('./../services/DriverService');
+const DriverService = require('../services/DriverService');
 
 const DriverController = {
     async create(req, res) {
