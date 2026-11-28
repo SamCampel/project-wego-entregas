@@ -1,5 +1,9 @@
 const jwt = require('jsonwebtoken');
-const JWT_SECRET = process.env.JWT_SECRET || 'segredo123';
+if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET não definida. Crie no .env (veja .env.example).');
+}
+
+const JWT_SECRET = process.env.JWT_SECRET;
 
 const generateToken = (payload) => {
     return jwt.sign(payload, JWT_SECRET, { expiresIn: '24h' });
